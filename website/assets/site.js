@@ -72,9 +72,9 @@ document.querySelectorAll('form.waitlist').forEach((form) => {
     if (!WAITLIST_ENDPOINT) {
       if (CONTACT_EMAIL) {
         window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Fuller waitlist')}&body=${encodeURIComponent(`Add me: ${email}`)}`;
-        say('Your email app should open. Hit send and you’re on the list.', 'ok');
+        say("Your email app should open. Send the email to join the list.", 'ok');
       } else {
-        say('The waitlist opens in a few days. Check back soon.', 'err');
+        say('The waitlist opens in a few days. Please check back then.', 'err');
       }
       return;
     }
@@ -89,9 +89,9 @@ document.querySelectorAll('form.waitlist').forEach((form) => {
       });
       if (!res.ok) throw new Error(String(res.status));
       form.reset();
-      say('You’re on the list. One email when it’s out, nothing else.', 'ok');
+      say("You're on the list. We'll email you when Fuller is out.", 'ok');
     } catch {
-      say('That didn’t go through. Try again in a minute.', 'err');
+      say("That didn't go through. Try again in a minute.", 'err');
     } finally {
       btn.disabled = false;
     }
